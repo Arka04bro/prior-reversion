@@ -97,13 +97,16 @@ class Run:
         engine=self.load_model()
         # Use unrelated arithmetic. Require an observed nonempty, closed reasoning segment.
         tasks=[self.task('check','mode',engine.chat(
-               r'What is 12 + 7? Please reason step by step, and put your final answer within \boxed{}.'),1024)]
+               r'What is 12 + 7? Please reason step by step, and put your final answer within \boxed{}.'),self.cfg.get('preflight_tokens',1024))]
         self.execute('check',tasks)
         test=self.store.get('check','mode')
         if test['thinking_state'] not in ('open','closed'):
             raise RuntimeError('Thinking-mode preflight failed. Inspect check/mode.json before proceeding.')
         self.manifest['thinking_preflight'] = dict(state=test['thinking_state'],
             truncated=test['truncated'],tokens=len(test['tokens']))
+        self.save()
+        if self.cfg.get('preflight_require_closed',False) and (test['thinking_state']!='closed' or test['truncated']):
+            raise RuntimeError('Strict preflight requires reasoning closure within its recorded budget')
         self.execute('speed',[self.task('speed','short',engine.chat('Compute the sum of the first 37 cubes. Explain your method.'),128)])
         record=self.store.get('speed','short')
         rate=len(record['tokens'])/record['batch_seconds']

@@ -26,4 +26,8 @@ def load(path):
             raise ValueError(k)
     if cfg['sampled_probes'] < 0 or cfg['validation_prefixes'] < 0 or cfg['paraphrases'] not in (1, 2, 4):
         raise ValueError('Invalid branch settings')
+    if type(cfg.get('preflight_tokens',1024)) is not int or cfg.get('preflight_tokens',1024)<=0:
+        raise ValueError('Invalid preflight token budget')
+    if type(cfg.get('preflight_require_closed',False)) is not bool:
+        raise ValueError('Invalid preflight closure requirement')
     return cfg

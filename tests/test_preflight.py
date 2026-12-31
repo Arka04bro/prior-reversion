@@ -26,3 +26,18 @@ def test_mode_check(state,allowed):
     else:
         with pytest.raises(RuntimeError):
             run.preflight()
+
+
+def test_strict_preflight_keeps_diagnostic_before_halting():
+    run=object.__new__(Run)
+    run.cfg=dict(preflight_tokens=4096,preflight_require_closed=True)
+    run.manifest={}
+    test=dict(thinking_state='open',truncated=True,tokens=[7]*4096)
+    run.store=SimpleNamespace(get=lambda *args:test)
+    run.load_model=lambda:SimpleNamespace(chat=lambda p:[1])
+    run.task=lambda *args:args
+    run.execute=lambda *args:None
+    run.save=lambda:None
+    with pytest.raises(RuntimeError,match='Strict preflight'):
+        run.preflight()
+    assert run.manifest['thinking_preflight']['truncated']

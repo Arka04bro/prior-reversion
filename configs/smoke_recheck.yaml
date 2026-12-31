@@ -1,0 +1,31 @@
+profile: smoke_recheck
+model: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+revision: ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562
+tokenizer_revision: ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562
+backend: transformers
+precision: fp16
+quantization: none
+thinking: true
+seed: 861117
+dataset_seed: 7041
+pairs: 5
+neutral_samples: 2
+neutral_tokens: 4096
+paraphrases: 1
+rollouts: 1
+max_tokens: 4096
+preflight_tokens: 4096
+preflight_require_closed: true
+temperature: 0.6
+top_p: 0.95
+top_k: {r1: 0, qwen3: 20}
+batch_size: 1
+checkpoints: [256, 512, 1024, 2048, 4096, 8192, 12288, 16384]
+early_cutoff: 2048
+probe_tokens: 128
+sampled_probes: 0
+validation_prefixes: 1
+continuations: 4
+cluster: pair_id
+bootstrap: 300
+permutations: 300

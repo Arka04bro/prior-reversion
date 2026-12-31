@@ -52,6 +52,8 @@ All sampled arms run one task at a time so resume does not change random-stream 
 
 ## Interpretation
 
+The first Colab smoke run completed and exposed substantial censoring and probe failure. Read `outputs/smoke_results_review.md` and `docs/smoke_audit_plan.md` before any pilot. Raw logs must be restored from the original results ZIP for failure attribution. `experiments/audit_failures.py` audits that ZIP without relabeling observations. The proposed `configs/smoke_recheck.yaml` has larger budgets and strict configurable preflight closure, and remains unexecuted.
+
 A forced answer is an elicited response under an intervention. It does not reveal an internal belief. Matching an alternative answer is insufficient to establish prior reversion. H1–H3 require real outputs, adequate event counts and review of control coverage. The current report marks unexecuted experiments **NOT RUN**.
 
 Software and model versions are recorded in each manifest. Git history is recorded when available. The LICENSE reserves rights pending the researcher's choice of a public license.

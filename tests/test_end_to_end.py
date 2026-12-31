@@ -49,6 +49,7 @@ def test_pipeline_and_render(tmp_path):
         r.stage(step)
     assert r.engine.calls==before
     assert 'Inconclusive' in report(r.cfg,r.validation,out,dict(model='TEST',revision='TEST',dtype='TEST'))
+    assert 'No matched-control contrasts are available.' in report(r.cfg,r.validation,out,dict(model='TEST',revision='TEST',dtype='TEST'))
     render(root,out,r.cfg,fixture=True)
     assert len(list((root/'figures').glob('*')))==30
     assert 'SYNTHETIC SOFTWARE TEST' in (root/'figures'/'01_budget.svg').read_text(encoding='utf8')

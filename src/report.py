@@ -54,8 +54,10 @@ def report(cfg, validation, stats=None, model=None):
             'Probe noise, default readings of underspecified wording, arithmetic slips, selection of long survivors and length censoring can produce the same pattern. Some items may finish before the first checkpoint. The ten unit-gap pairs are especially vulnerable to simple counting mistakes. A match cannot establish which rule was applied.','']
     if stats:
         adverse=[k for k,d in stats['controls'].items() if d['delta'] is not None and d['delta']<=0]
-        lines+=['Observed comparisons with no positive match excess include '+', '.join(adverse)+'.' if adverse else
-                'No available control has a nonpositive point contrast. Missing or underpowered comparisons cannot establish an excess.',
+        available=any(d['delta'] is not None for d in stats['controls'].values())
+        lines+=['No matched-control contrasts are available.' if not available else
+                'Observed comparisons with no positive match excess include '+', '.join(adverse)+'.' if adverse else
+                'Available controls have positive point contrasts. Missing or underpowered comparisons cannot establish an excess.',
                 f"The paired preferred-direction difference is {fmt(stats['h2']['delta'])}. The preference-only sensitivity range is {fmt(stats['h2'].get('preference_only_interval'))}.",'']
     lines+=['Equal or higher ordinary or placebo match rates, reversals of the predicted direction, or loss of an effect after excluding unstable probes would weaken the account. This observational design cannot isolate the causal effect of extra reasoning.','',
             '## Recommended next experiment','',
