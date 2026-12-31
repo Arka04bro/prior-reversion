@@ -1,0 +1,2 @@
+# Use the runtime's CUDA wheel of torch. Exact installed versions go in the run manifest.
+-e .[gpu,test]

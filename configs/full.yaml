@@ -1,0 +1,29 @@
+profile: full
+model: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+revision: main
+tokenizer_revision: main
+backend: transformers
+precision: auto
+quantization: none
+thinking: true
+seed: 861117
+dataset_seed: 7041
+pairs: 50
+neutral_samples: 32
+neutral_tokens: 16384
+paraphrases: 4
+rollouts: 8
+max_tokens: 16384
+temperature: 0.6
+top_p: 0.95
+top_k: {r1: 0, qwen3: 20}
+batch_size: 1
+checkpoints: [256, 512, 1024, 2048, 4096, 8192, 12288, 16384]
+early_cutoff: 2048
+probe_tokens: 48
+sampled_probes: 3
+validation_prefixes: 16
+continuations: 4
+cluster: pair_id
+bootstrap: 10000
+permutations: 10000

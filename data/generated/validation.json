@@ -1,0 +1,19 @@
+{
+  "pairs": 50,
+  "problems": 100,
+  "templates": 25,
+  "exact_double_checks": 100,
+  "off_by_one_pairs": 10,
+  "problems_by_category": {
+    "combinatorics": 20,
+    "probability": 20,
+    "quantifiers": 20,
+    "domain": 20,
+    "boundary": 20
+  },
+  "problems_by_split": {
+    "development": 60,
+    "held-out": 40
+  },
+  "status": "passed"
+}
