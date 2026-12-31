@@ -10,11 +10,15 @@ Freeze neutral observations before specified problem trajectories. Arms use dist
 
 ## Generation and probes
 
-The reference models use their official pinned chat templates, a user-only math prompt, thinking enabled, temperature 0.6 and top-p 0.95. Top-k is zero for R1 and 20 for Qwen3. A preflight problem unrelated to the benchmark verifies a nonempty reasoning span followed by a closing delimiter. Model loading requires CUDA. Each completed observation records prompt text, prompt IDs, template, completion IDs, boundaries, extraction status, seed, sampling parameters, versions, wall time and device memory.
+The reference models use their official pinned chat templates, a user-only math prompt, thinking enabled, temperature 0.6 and top-p 0.95. Top-k is zero for R1 and 20 for Qwen3. A preflight problem unrelated to the benchmark verifies a nonempty active reasoning span and records whether closure was observed. Model loading requires CUDA. Each completed observation records prompt text, prompt IDs, template, completion IDs, boundaries, extraction status, seed, sampling parameters, versions, wall time and device memory.
 
 Checkpoints count generated tokens at 256, 512, 1024, 2048, 4096, 8192, 12288 and 16384. Only active reasoning prefixes qualify. Each greedy probe recomputes a separate token prefix and appends the Appendix H cue from Zhou et al. The completion cap is 48 tokens. Unlike their permissive brace rule, boxes must close here. Repeated sampled probes use the same prefix but independent seeds. Pairwise agreement and full agreement with the deterministic probe are separate diagnostics. Unstable results remain visible. All-correct repeated-probe cases form a sensitivity cohort.
 
 Fresh continuations use the earliest correct forced checkpoint through 2048. Rank eligible trajectory/checkpoint keys with a fixed seed, take the configured subset and sample four fresh natural continuations with the original remaining token budget. Natural final correctness never enters selection. Branches do not reuse mutated caches.
+
+### Preflight engineering correction
+
+The first T4 attempt produced coherent, nonempty reasoning on the unrelated preflight arithmetic question but reached its 1024-token cap before closing. Requiring a complete answer prevented the experiment for a condition unrelated to checking active reasoning. The corrected preflight accepts either an open or closed nonempty thinking span and records its state and truncation. Main neutral and trajectory budgets remain unchanged. The initial attempt is retained separately and no benchmark observations from it are pooled into the corrected run. An open capped preflight supplies no final-answer correctness evidence.
 
 ## Outcomes and denominators
 
