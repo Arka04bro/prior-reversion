@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-31T17:02:24.783168+00:00",
+  "run_type": "CPU validation only",
+  "hardware": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "python": "3.10.0",
+    "cuda": false,
+    "packages": {
+      "torch": "2.5.1",
+      "transformers": "4.57.3",
+      "tokenizers": "0.22.1",
+      "accelerate": "1.12.0",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.0.2",
+      "sympy": "1.13.1",
+      "matplotlib": "3.10.0",
+      "scipy": "1.14.1",
+      "pyyaml": "6.0.2",
+      "tqdm": "4.67.1",
+      "pytest": "8.4.2",
+      "nbformat": "5.10.4",
+      "bitsandbytes": "0.49.0"
+    },
+    "torch_build": "2.5.1+cpu",
+    "cuda_version": null,
+    "git_commit": "27376516a212f1d9677f2b5427516775eed842e2"
+  },
+  "code_sha256": "efb30dfd05add912334425a65f126bea52617dc27c078f2b8bd2742b26619cb6",
+  "config_hashes": {
+    "full.yaml": "c73fc6ced94aa9c0861a88dafbf199988448186e5bd9b6b8ba5ba7fc043adb62",
+    "pilot.yaml": "f9df737bc24c0aa625ed2494d28bbb6f1294fe200081bd200e81f935b0ff5c21",
+    "smoke.yaml": "e2bb305328b1a54e27cb8a86d212cb5f5c5d55c0698ce5e66e8f8c26dd4df511"
+  },
+  "dataset_hashes": {
+    "preview.md": "6a35b56aa43eb2ae39863457574119942975c8424995be84c5fa1d37cab7151d",
+    "problems.csv": "8cfeed22f7498bdf61eef8812859a492e7079812cf54455bff9afe5a37612888",
+    "problems.jsonl": "992657776171c84cab84e4d0676a91ec43255d2ff49657c2c26894a2b275792d",
+    "validation.json": "b7d22c10a602adb4c221d5fd9a065bd890a90c50b444b0d0cd95dfd71b312f01"
+  },
+  "model_inference": "NOT RUN",
+  "model_revision": null,
+  "tokenizer_revision": null,
+  "requested_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "dataset_seed": 7041,
+  "seed": 861117,
+  "validation": {
+    "pairs": 50,
+    "problems": 100,
+    "templates": 25,
+    "exact_double_checks": 100,
+    "off_by_one_pairs": 10,
+    "problems_by_category": {
+      "combinatorics": 20,
+      "probability": 20,
+      "quantifiers": 20,
+      "domain": 20,
+      "boundary": 20
+    },
+    "problems_by_split": {
+      "development": 60,
+      "held-out": 40
+    },
+    "status": "passed"
+  }
+}
